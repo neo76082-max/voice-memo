@@ -971,6 +971,10 @@
     alarmSheet.setAttribute('aria-hidden', 'true');
     menuSheet.setAttribute('aria-hidden', 'true');
     alarmId = null;
+    try {
+      var ae = document.activeElement;
+      if (ae && ae !== document.body && ae.closest && ae.closest('.sheet')) ae.blur();
+    } catch (e) {}
   }
 
   function toLocalInput(ts) {
